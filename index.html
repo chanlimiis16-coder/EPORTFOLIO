@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Jhon Lee Bag-ayan — E-Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f8f4ef;
+    --card:#ffffff;
+    --text:#3c3a36;
+    --muted:#6f675f;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial;margin:0;background:var(--bg);color:var(--text);overflow-x:hidden}
+  header.hero{position:relative;padding:56px 20px 36px;text-align:center;overflow:visible;}
+  header.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 10% 10%,rgba(247,198,209,0.06),transparent 10%),radial-gradient(circle at 90% 90%,rgba(167,215,197,0.04),transparent 12%);pointer-events:none;}
+  .cover{display:inline-block;width:170px;height:170px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.3));box-shadow:0 10px 30px rgba(62,52,48,0.08);border:1px solid rgba(0,0,0,0.02)}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block;}
+  h1{margin:18px 0 6px;font-size:24px;letter-spacing:0.6px;}
+  p.lead{margin:0;color:var(--muted);font-size:15px}
+  main.container{max-width:920px;margin:26px auto;padding:0 18px 80px}
+  .card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 12px 30px rgba(46,39,36,0.06);margin-bottom:20px;opacity:0;transform:translateY(18px);transition:all 0.8s ease;}
+  .card.visible{opacity:1;transform:translateY(0);}
+  h2{margin:0 0 12px;font-size:18px;}
+  .muted{color:var(--muted);font-size:14px}
+  .about-qr{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:6px}
+  .qr-box{width:190px;height:190px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;padding:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.03)}
+  .qr-box img{max-width:100%;max-height:100%;display:block}
+  .reflection p{white-space:pre-line;line-height:1.7;color:var(--muted);font-size:15px;margin:0}
+  footer{max-width:920px;margin:18px auto 60px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+  .contact a{color:var(--text);text-decoration:none;font-weight:600}
+  @media(max-width:720px){.cover{width:140px;height:140px;border-radius:16px}.qr-box{width:150px;height:150px}}
+
+  /* Butterfly container (floating, pointer-events none) */
+  .butterfly-stage{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+
+  /* single butterfly style */
+  .butterfly {
+    position:absolute;
+    width:56px;
+    height:56px;
+    transform-origin:center center;
+    will-change:transform,opacity,filter;
+    filter:drop-shadow(0 6px 10px rgba(60,50,50,0.15));
+    opacity:0;
+  }
+
+  /* wing flap animation */
+  @keyframes flap {
+    0% { transform: rotate3d(0,1,0,10deg) translateZ(0) scale(1); }
+    50% { transform: rotate3d(0,1,0,-12deg) translateZ(6px) scale(1.03); }
+    100% { transform: rotate3d(0,1,0,10deg) translateZ(0) scale(1); }
+  }
+
+  /* float down */
+  @keyframes drift {
+    0% { transform: translate3d(var(--start-x,0), -10vh, 0) scale(var(--s,1)) rotate(0deg); opacity:0; }
+    10% { opacity:1; }
+    90% { opacity:1; }
+    100% { transform: translate3d(var(--end-x,0), 110vh, var(--z,0)) scale(var(--s,1)) rotate(var(--rot,360deg)); opacity:0; }
+  }
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="cover"><img src="cover.jpg" alt="Jhon Lee Bag-ayan"></div>
+  <h1>Jhon Lee Bag-ayan</h1>
+  <p class="lead"><strong>Bachelor of Elementary Education</strong> — University of Abra</p>
+</header>
+
+<main class="container">
+  <section class="card about" id="about">
+    <h2>About Me</h2>
+    <p class="muted">Scan the QR code below to know more about me.</p>
+    <div class="about-qr">
+      <div class="qr-box"><img src="qr.png" alt="QR Code"></div>
+      <div class="muted">QR code linked to my extended profile</div>
+    </div>
+  </section>
+
+  <section class="card reflection" id="reflection">
+    <h2>Reflection</h2>
+    <div class="muted">
+      <p>I really like how these lessons showed me two important sides of teaching. First, I learned about non-digital instructional materials like writing boards, flip charts, and posters. I realized that even simple materials are powerful tools for communicating information and making learning stick. The lessons taught me key rules for designing these, like Unity (using only one idea for each visual) and Legibility (making sure the text is big and readable). It's good to know that the conventional stuff is still very important for an effective classroom.</p>
+      <p style="margin-top:12px;">I also learned about how to use ICT tools to make teaching transformative. I'm excited about using QR codes because they're a quick way to share resources, give instructions, or set up fun activities like a scavenger hunt. I also think Infographics are great. They are visual representations of information or data that can simplify a complex concept or present survey data, which I know will help my future students understand difficult topics easily. Tools like Canva can help me create them, which is a very useful skill to have.</p>
+      <p style="margin-top:12px;">Finally, the lesson on the e-portfolio was really helpful. I now know that an e-portfolio is a digital collection of a student’s work that showcases learning progress, skills, and accomplishments. I like this tool because it encourages students to develop self-assessment skills, provides a platform to showcase talents, and fosters reflection on learning experiences. Understanding these digital tools from QR codes to e-portfolios is a critical step for me to integrate technology into teaching and learning and become a great teacher.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="card" style="max-width:920px;margin:0 auto;padding:18px;text-align:center;">
+    <h2 style="margin:0 0 8px">Contact</h2>
+    <div class="muted">Email: <a class="contact" href="mailto:bagayanjohnlee@gmail.com">bagayanjohnlee@gmail.com</a></div>
+    <div class="muted" style="margin-top:8px">Facebook: <a class="contact" href="https://facebook.com/Jhon Lee Bag-ayan" target="_blank">Jhon Lee Bag-ayan</a></div>
+  </div>
+</footer>
+
+<!-- butterfly stage (JS will inject butterflies here) -->
+<div class="butterfly-stage" aria-hidden="true"></div>
+
+<script>
+// fade-in for section cards
+const cards=document.querySelectorAll('.card');
+const io=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.15});
+cards.forEach(c=>io.observe(c));
+
+// --------------------------
+// Butterfly confetti system
+// --------------------------
+const stage = document.querySelector('.butterfly-stage');
+
+// Predefined SVGs for a 3D-looking butterfly using gradients and subtle shadow
+function butterflySVG(id,colorA,colorB,accent){
+  return `
+  <svg class="but-svg" width="100%" height="100%" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="gA${id}" cx="30%" cy="30%">
+        <stop offset="0%" stop-color="${colorA}" stop-opacity="1" />
+        <stop offset="70%" stop-color="#ffffff" stop-opacity="0.25" />
+      </radialGradient>
+      <radialGradient id="gB${id}" cx="70%" cy="70%">
+        <stop offset="0%" stop-color="${colorB}" stop-opacity="1" />
+        <stop offset="80%" stop-color="#ffffff" stop-opacity="0.12" />
+      </radialGradient>
+      <linearGradient id="gC${id}" x1="0" x2="1">
+        <stop offset="0%" stop-color="${accent}" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="${colorA}" stop-opacity="0.2"/>
+      </linearGradient>
+      <filter id="f${id}" x="-50%" y="-50%" width="200%" height="200%">
+        <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.18"/>
+      </filter>
+    </defs>
+
+    <g filter="url(#f${id})" transform="translate(60,60)">
+      <!-- left wing -->
+      <path d="M-6,0 C-40,-28 -52,8 -20,28 C-4,36 -2,12 -6,0 Z" fill="url(#gA${id})" transform="rotate(-8)"/>
+      <!-- right wing -->
+      <path d="M6,0 C40,-28 52,8 20,28 C4,36 2,12 6,0 Z" fill="url(#gB${id})" transform="rotate(8)"/>
+      <!-- wing sheen -->
+      <path d="M-8,6 C-22,-2 -32,2 -18,14" stroke="url(#gC${id})" stroke-width="1.6" fill="none" opacity="0.7" transform="rotate(-6)"/>
+      <path d="M8,6 C22,-2 32,2 18,14" stroke="url(#gC${id})" stroke-width="1.6" fill="none" opacity="0.7" transform="rotate(6)"/>
+      <!-- body -->
+      <ellipse cx="0" cy="2" rx="3.2" ry="8" fill="#2b2b2b" opacity="0.95"/>
+      <circle cx="-3" cy="-6" r="1.2" fill="#111" />
+      <circle cx="3" cy="-6" r="1.2" fill="#111" />
+    </g>
+  </svg>`;
+}
+
+// function to spawn a single butterfly element
+let idCounter = 0;
+function spawnButterfly(){
+  const el = document.createElement('div');
+  el.className = 'butterfly';
+  const id = idCounter++;
+  // realistic 3D pastel palette choices (slightly rich colors)
+  const palettes = [
+    ['#ffb3c7','#ff6f91','#ffd6e7'],
+    ['#8fd3c7','#2ec4b6','#b6fff1'],
+    ['#7fb0ff','#4a90e2','#cfe6ff'],
+    ['#f8c87b','#ff9f43','#ffe9b8'],
+    ['#b98cff','#7b61ff','#e6d9ff'],
+    ['#ff8fa3','#ff5678','#ffdede']
+  ];
+  const p = palettes[Math.floor(Math.random()*palettes.length)];
+  el.innerHTML = butterflySVG(id,p[0],p[1],p[2]);
+
+  // random start position across the top width, and slight horizontal drift endpoint
+  const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+  const startX = Math.random()*vw - 40; // px
+  const endX = startX + (Math.random()*vw*0.2 - vw*0.1); // small horizontal shift
+  const scale = 0.6 + Math.random()*1.05;
+  const z = (-40 + Math.random()*120); // fake Z for translateZ (used as CSS variable for subtle parallax)
+  const rot = (Math.random()>0.5?1:-1)*(120 + Math.random()*360);
+
+  // assign CSS variables for animation
+  el.style.setProperty('--start-x', startX + 'px');
+  el.style.setProperty('--end-x', endX + 'px');
+  el.style.setProperty('--s', scale);
+  el.style.setProperty('--z', z + 'px');
+  el.style.setProperty('--rot', rot + 'deg');
+
+  // random left to ensure it starts off-screen nicely
+  el.style.left = (startX) + 'px';
+  el.style.top = (-80 + Math.random()*60) + 'px';
+  el.style.width = Math.max(40, 56*scale) + 'px';
+  el.style.height = Math.max(40, 56*scale) + 'px';
+  el.style.opacity = '0';
+
+  // wing flap speed & drift duration
+  const flapDur = 1.4 + Math.random()*0.9;
+  const driftDur = 10 + Math.random()*10;
+
+  // apply animations: flap runs infinitely, drift runs to drop then loop
+  el.style.animation = `drift ${driftDur}s linear infinite`;
+  el.style.animationDelay = (Math.random()*3) + 's';
+
+  // append inner svg wings to animate
+  el.querySelectorAll('path').forEach(pth=>{
+    // small random delay to desync flaps
+    pth.style.transformOrigin = 'center center';
+  });
+
+  // add a child wrapper for flap to animate local rotation (simulate winging)
+  const wrapper = document.createElement('div');
+  wrapper.style.width = '100%';
+  wrapper.style.height = '100%';
+  wrapper.style.position = 'absolute';
+  wrapper.style.left = 0;
+  wrapper.style.top = 0;
+  wrapper.style.display = 'flex';
+  wrapper.style.alignItems = 'center';
+  wrapper.style.justifyContent = 'center';
+  wrapper.style.animation = `flap ${flapDur}s ease-in-out ${Math.random()}s infinite`;
+  // move the svg into wrapper (keeps transform separation)
+  wrapper.appendChild(el.firstElementChild);
+  // clear and append
+  el.innerHTML = '';
+  el.appendChild(wrapper);
+
+  // initial fade-in using CSS transition
+  requestAnimationFrame(()=>{
+    el.style.transition = 'opacity 1.2s ease, transform 1s ease';
+    el.style.opacity = 1;
+  });
+
+  stage.appendChild(el);
+
+  // cleanup limit: keep at most 40 butterflies in DOM
+  const max = 40;
+  if(stage.children.length > max){
+    stage.removeChild(stage.children[0]);
+  }
+}
+
+// spawn continuously at a gentle rate
+let spawnTimer = setInterval(spawnButterfly, 700);
+
+// also spawn a small burst on user interaction (optional)
+document.addEventListener('click', ()=>{
+  for(let i=0;i<6;i++) spawnButterfly();
+});
+
+// Improved: create CSS keyframes dynamically for unique drift paths to vary horizontal movement
+(function createDynamicKeyframes(){
+  const style = document.createElement('style');
+  let k = '';
+  for(let i=0;i<30;i++){
+    const randX = (Math.random()*160 - 80).toFixed(2) + 'px';
+    const rot = (Math.random()>0.5?1:-1)*(120 + Math.random()*360);
+    const name = `drift${i}`;
+    k += `@keyframes ${name} {0%{transform:translate3d(0,-10vh,0) scale(var(--s,1)) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate3d(${randX},110vh,var(--z,0)) scale(var(--s,1)) rotate(${rot}deg);opacity:0}}`;
+  }
+  style.textContent = k;
+  document.head.appendChild(style);
+
+  // update spawnButterfly to randomly pick one of these keyframes for variety
+  const original = spawnButterfly;
+  spawnButterfly = function(){
+    const el = document.createElement('div');
+    el.className = 'butterfly';
+    const id = Date.now()+Math.floor(Math.random()*1000);
+    const palettes = [
+      ['#ffb3c7','#ff6f91','#ffd6e7'],
+      ['#8fd3c7','#2ec4b6','#b6fff1'],
+      ['#7fb0ff','#4a90e2','#cfe6ff'],
+      ['#f8c87b','#ff9f43','#ffe9b8'],
+      ['#b98cff','#7b61ff','#e6d9ff'],
+      ['#ff8fa3','#ff5678','#ffdede']
+    ];
+    const p = palettes[Math.floor(Math.random()*palettes.length)];
+    el.innerHTML = (`<svg class="but-svg" width="100%" height="100%" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="gA${id}" cx="30%" cy="30%">
+          <stop offset="0%" stop-color="${p[0]}" stop-opacity="1" />
+          <stop offset="70%" stop-color="#ffffff" stop-opacity="0.25" />
+        </radialGradient>
+        <radialGradient id="gB${id}" cx="70%" cy="70%">
+          <stop offset="0%" stop-color="${p[1]}" stop-opacity="1" />
+          <stop offset="80%" stop-color="#ffffff" stop-opacity="0.12" />
+        </radialGradient>
+        <linearGradient id="gC${id}" x1="0" x2="1">
+          <stop offset="0%" stop-color="${p[2]}" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="${p[0]}" stop-opacity="0.2"/>
+        </linearGradient>
+        <filter id="f${id}" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.18"/>
+        </filter>
+      </defs>
+      <g filter="url(#f${id})" transform="translate(60,60)">
+        <path d="M-6,0 C-40,-28 -52,8 -20,28 C-4,36 -2,12 -6,0 Z" fill="url(#gA${id})" transform="rotate(-8)"/>
+        <path d="M6,0 C40,-28 52,8 20,28 C4,36 2,12 6,0 Z" fill="url(#gB${id})" transform="rotate(8)"/>
+        <path d="M-8,6 C-22,-2 -32,2 -18,14" stroke="url(#gC${id})" stroke-width="1.6" fill="none" opacity="0.7" transform="rotate(-6)"/>
+        <path d="M8,6 C22,-2 32,2 18,14" stroke="url(#gC${id})" stroke-width="1.6" fill="none" opacity="0.7" transform="rotate(6)"/>
+        <ellipse cx="0" cy="2" rx="3.2" ry="8" fill="#2b2b2b" opacity="0.95"/>
+        <circle cx="-3" cy="-6" r="1.2" fill="#111" />
+        <circle cx="3" cy="-6" r="1.2" fill="#111" />
+      </g>
+    </svg>`);
+
+    const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+    const startX = Math.random()*vw - 40;
+    const endX = startX + (Math.random()*vw*0.25 - vw*0.12);
+    const scale = 0.6 + Math.random()*1.05;
+    const z = (-40 + Math.random()*160);
+    const rot = (Math.random()>0.5?1:-1)*(120 + Math.random()*360);
+
+    el.style.setProperty('--start-x', startX + 'px');
+    el.style.setProperty('--end-x', endX + 'px');
+    el.style.setProperty('--s', scale);
+    el.style.setProperty('--z', z + 'px');
+    el.style.setProperty('--rot', rot + 'deg');
+
+    el.style.left = (startX) + 'px';
+    el.style.top = (-80 + Math.random()*60) + 'px';
+    el.style.width = Math.max(40, 56*scale) + 'px';
+    el.style.height = Math.max(40, 56*scale) + 'px';
+    el.style.opacity = '0';
+
+    const flapDur = 1.5 + Math.random()*1.1;
+    const driftDur = 12 + Math.random()*12;
+    const k = Math.floor(Math.random()*30);
+    el.style.animation = `drift${k} ${driftDur}s linear infinite`;
+    el.style.animationDelay = (Math.random()*3) + 's';
+
+    const wrapper = document.createElement('div');
+    wrapper.style.width = '100%';
+    wrapper.style.height = '100%';
+    wrapper.style.position = 'absolute';
+    wrapper.style.left = 0;
+    wrapper.style.top = 0;
+    wrapper.style.display = 'flex';
+    wrapper.style.alignItems = 'center';
+    wrapper.style.justifyContent = 'center';
+    wrapper.style.animation = `flap ${flapDur}s ease-in-out ${Math.random()}s infinite`;
+
+    wrapper.appendChild(el.firstElementChild);
+    el.innerHTML = '';
+    el.appendChild(wrapper);
+
+    requestAnimationFrame(()=>{
+      el.style.transition = 'opacity 1.2s ease, transform 1s ease';
+      el.style.opacity = 1;
+    });
+
+    stage.appendChild(el);
+    const max = 50;
+    if(stage.children.length > max) stage.removeChild(stage.children[0]);
+  };
+})();
+
+// initial warm-up: spawn a handful immediately
+for(let i=0;i<8;i++){ setTimeout(()=>spawnButterfly(), i*220) }
+
+// continuous spawn
+setInterval(spawnButterfly, 900);
+
+</script>
+</body>
+</html>
